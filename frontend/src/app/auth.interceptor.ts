@@ -5,8 +5,13 @@ import { environment } from '../environments/environment';
 import { switchMap } from 'rxjs';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
-  const oidc = inject(OidcSecurityService);
   if (!request.url.startsWith(environment.apiUrl)) return next(request);
+  if (environment.authMode === 'local') {
+    const token = sessionStorage.getItem('pedidos360_token');
+    return next(request.clone({ setHeaders: token ? { Authorization: `Bearer ${token}` } : {} }));
+  }
+  const oidc = inject(OidcSecurityService, { optional: true });
+  if (!oidc) return next(request);
   return oidc.getAccessToken().pipe(switchMap(token => next(request.clone({
     setHeaders: token ? { Authorization: `Bearer ${token}` } : {}
   }))));

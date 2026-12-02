@@ -34,8 +34,8 @@ public class SecurityConfig {
   }
   @Bean SecurityFilterChain security(HttpSecurity http)throws Exception{
     return http.csrf(csrf->csrf.disable()).cors(Customizer.withDefaults())
-      .authorizeHttpRequests(a->a.requestMatchers("/actuator/**").permitAll().requestMatchers(HttpMethod.OPTIONS,"/**").permitAll().anyRequest().authenticated())
+      .authorizeHttpRequests(a->a.requestMatchers("/actuator/**","/api/dev/**","/api/auth/login").permitAll().requestMatchers(HttpMethod.OPTIONS,"/**").permitAll().anyRequest().authenticated())
       .oauth2ResourceServer(o->o.jwt(Customizer.withDefaults())).build();
   }
-  @Bean CorsConfigurationSource cors(){var c=new CorsConfiguration();c.setAllowedOrigins(java.util.List.of("http://localhost:4200"));c.setAllowedMethods(java.util.List.of("GET","POST","PUT","DELETE","OPTIONS"));c.setAllowedHeaders(java.util.List.of("Authorization","Content-Type"));var s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}
+  @Bean CorsConfigurationSource cors(){var c=new CorsConfiguration();c.setAllowedOrigins(java.util.List.of("http://localhost:4200","http://localhost:8000"));c.setAllowedMethods(java.util.List.of("GET","POST","PUT","DELETE","OPTIONS"));c.setAllowedHeaders(java.util.List.of("Authorization","Content-Type"));var s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}
 }

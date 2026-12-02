@@ -5,11 +5,20 @@ import { AppComponent } from './app/app.component';
 import { environment } from './environments/environment';
 import { authInterceptor } from './app/auth.interceptor';
 
-bootstrapApplication(AppComponent, {
-  providers: [provideHttpClient(withInterceptors([authInterceptor])), provideAuth({ config: {
-    authority: environment.oidc.authority, clientId: environment.oidc.clientId,
-    redirectUrl: environment.oidc.redirectUrl, postLogoutRedirectUri: environment.oidc.redirectUrl,
-    scope: environment.oidc.scope, responseType: 'code', silentRenew: true,
-    useRefreshToken: true, ignoreNonceAfterRefresh: true
-  }}), withAppInitializerAuthCheck()]
-}).catch(err => console.error(err));
+const providers = [provideHttpClient(withInterceptors([authInterceptor]))];
+
+if (environment.authMode === 'oidc') {
+  providers.push(provideAuth({ config: {
+    authority: environment.oidc.authority,
+    clientId: environment.oidc.clientId,
+    redirectUrl: environment.oidc.redirectUrl,
+    postLogoutRedirectUri: environment.oidc.redirectUrl,
+    scope: environment.oidc.scope,
+    responseType: 'code',
+    silentRenew: true,
+    useRefreshToken: true,
+    ignoreNonceAfterRefresh: true
+  }}, withAppInitializerAuthCheck()));
+}
+
+bootstrapApplication(AppComponent, { providers }).catch(err => console.error(err));

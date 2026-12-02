@@ -1,6 +1,8 @@
 server:
   port: 8080
 spring:
+  profiles:
+    default: local
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/pedidos360}
     username: ${SPRING_DATASOURCE_USERNAME:pedidos}
@@ -21,13 +23,20 @@ spring:
       properties.spring.json.trusted.packages: cl.pedidos360.*
   rabbitmq:
     host: ${RABBIT_HOST:localhost}
+    username: ${RABBIT_USER:pedidos}
+    password: ${RABBIT_PASSWORD:local-pedidos-password}
     listener.simple.default-requeue-rejected: false
 app:
+  auth:
+    username: ${LOCAL_LOGIN_USER:admin@pedidos360.com}
+    password: ${LOCAL_LOGIN_PASSWORD:Pedidos360123!}
   jwt:
     secret: ${JWT_SECRET:cambiar-por-clave-segura-de-32-caracteres}
     issuer: ${JWT_ISSUER:pedidos360-local}
     jwk-set-uri: ${JWT_JWK_SET_URI:}
   kafka:
+    partitions: ${KAFKA_TOPIC_PARTITIONS:3}
+    replicas: ${KAFKA_TOPIC_REPLICAS:3}
     topics:
       created: pedidos.creados
       status: pedidos.estado

@@ -5,9 +5,10 @@ import java.util.concurrent.TimeUnit;
 import org.apache.kafka.clients.admin.*;
 import org.apache.kafka.common.config.ConfigResource;
 import org.springframework.kafka.core.KafkaAdmin;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.bind.annotation.*;
 
-@RestController @RequestMapping("/api/admin/kafka")
+@RestController @RequestMapping("/api/admin/kafka") @Profile("admin")
 public class KafkaAdminController {
   private final KafkaAdmin admin;
   public KafkaAdminController(KafkaAdmin admin){this.admin=admin;}
